@@ -65,13 +65,13 @@
         </div>
     </section>
 {:else if game.screen === "map"}
-    <section class="screen two">
+    <section class="max-w-4xl mx-auto pt-4 grid two">
         <div>
             <h2 class="text-2xl font-bold mb-4">Choose a biome</h2>
-            <div class="grid">
+            <div class="flex gap-3">
                 {#each Object.values(game.biomesById) as b}
                     <button
-                        class="bg-lime-500 px-4 py-2 rounded-full"
+                        class="bg-lime-500 px-4 py-2 rounded-full min-w-40"
                         onclick={() => game.chooseBiome(b.id)}>{b.name}</button
                     >
                 {/each}
@@ -102,8 +102,19 @@
 {:else if game.screen === "battle"}
     <Battle {game} />
 {:else if game.screen === "result"}
-    <section class="screen">
-        <p>{game.wild && game.wild.hp === 0 ? "Captured!" : "Close call."}</p>
+    <section class="max-w-4xl mx-auto pt-4">
+        {#if game.lastBattleResult === "captured"}
+            <p>Captured {game.lastCaptured?.name}!</p>
+        {:else if game.lastBattleResult === "kit_gained"}
+            <p>
+                You already have a {game.lastCaptured?.name}! Gained a kit
+                instead.
+            </p>
+        {:else if game.lastBattleResult === "fled"}
+            <p>You got away safely from the {game.lastCaptured?.name}.</p>
+        {:else if game.lastBattleResult === "defeated"}
+            <p>Your cake has been vanquished.</p>
+        {/if}
         <button
             class="bg-lime-500 px-4 py-2 rounded-full"
             onclick={() => game.backToMap()}>Back to map</button
@@ -111,7 +122,7 @@
     </section>
 {:else}
     <!-- gameover -->
-    <section class="screen">
+    <section class="max-w-4xl mx-auto pt-4">
         <h2>Game Over</h2>
         <button
             class="bg-lime-500 px-4 py-2 rounded-full"
@@ -121,20 +132,8 @@
 {/if}
 
 <style>
-    .screen {
-        display: grid;
-        gap: 1rem;
-        max-width: 900px;
-        margin: auto;
-        padding: 1rem;
-    }
     .two {
         grid-template-columns: 2fr 1fr;
         align-items: start;
-    }
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 0.75rem;
     }
 </style>

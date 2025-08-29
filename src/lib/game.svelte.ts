@@ -11,6 +11,8 @@ export type Screen =
   | "result"
   | "gameover";
 
+export type BattleResult = "captured" | "kit_gained" | "fled" | "defeated";
+
 export type CakeDef = {
   id: string;
   name: string;
@@ -62,6 +64,8 @@ export class Game {
   party: CombatCake[] = $state([]);
   wild: CombatCake | null = $state(null);
   log: string[] = $state([]);
+  lastBattleResult: BattleResult | null = $state(null);
+  lastCaptured: CakeDef | null = $state(null);
 
   // Static data maps (read-only at runtime, but public so templates can read)
   cakesById: Record<string, CakeDef> = $state({});
@@ -91,6 +95,8 @@ export class Game {
     this.party = [];
     this.wild = null;
     this.log = [];
+    this.lastBattleResult = null;
+    this.lastCaptured = null;
   }
 
   start() {
@@ -167,8 +173,10 @@ export class Game {
   runAway() {
     if (!this.inBattle) return;
     this.log = [...this.log, `You got away safely.`];
+    this.lastBattleResult = "fled";
+    this.lastCaptured = this.wild;
     this.wild = null;
-    this.screen = "map";
+    this.screen = "result";
   }
 
   backToMap() {
@@ -229,14 +237,29 @@ export class Game {
 
     if (me.hp <= 0) {
       this.log = [...this.log, `${me.name} is KO!`];
+      this.lastBattleResult = "defeated";
       if (this.isWipe) this.screen = this.kits > 0 ? "result" : "gameover";
     }
   }
 
   #onWin() {
     const foe = this.wild!;
-    this.log = [...this.log, `${foe.name} joins your party!`];
-    this.party = [...this.party, { ...foe }];
+    const alreadyOwned = this.party.some((p) => p.id === foe.id);
+
+    this.lastCaptured = { ...foe };
+
+    if (alreadyOwned) {
+      this.log = [
+        ...this.log,
+        `You already have a ${foe.name}! Gained a kit instead.`,
+      ];
+      this.kits = this.kits + 1;
+      this.lastBattleResult = "kit_gained";
+    } else {
+      this.log = [...this.log, `${foe.name} joins your party!`];
+      this.party = [...this.party, { ...foe }];
+      this.lastBattleResult = "captured";
+    }
     this.screen = "result";
   }
 }
