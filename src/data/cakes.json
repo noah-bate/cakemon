@@ -1,0 +1,29 @@
+{
+  "cakes": [
+    {
+      "id": "fetchipoojr",
+      "name": "Fetch Jr.",
+      "tier": 1,
+      "element": "lightning",
+      "img": "fetchipoojr.webp"
+    },
+    {
+      "id": "purplecake",
+      "name": "Purple Cake",
+      "tier": 2,
+      "element": "combat",
+      "img": "purplecake.webp"
+    },
+    {
+      "id": "christmascake",
+      "name": "Tree",
+      "tier": 3,
+      "element": "earth",
+      "img": "christmascake.webp"
+    }
+  ],
+  "biomes": [
+    { "id": "land", "name": "Land", "table": ["fetchjr", "christmascake"] },
+    { "id": "sea", "name": "Sea", "table": ["purplecake", "fetchjr"] }
+  ]
+}
