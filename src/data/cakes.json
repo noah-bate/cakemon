@@ -23,7 +23,7 @@
     }
   ],
   "biomes": [
-    { "id": "land", "name": "Land", "table": ["fetchjr", "christmascake"] },
-    { "id": "sea", "name": "Sea", "table": ["purplecake", "fetchjr"] }
+    { "id": "land", "name": "Land", "table": ["fetchipoojr", "christmascake"] },
+    { "id": "sea", "name": "Sea", "table": ["purplecake", "fetchipoojr"] }
   ]
 }

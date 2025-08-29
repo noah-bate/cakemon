@@ -1,6 +1,7 @@
 <script lang="ts">
     import data from "$data/cakes.json";
     import { Game, type CakeDef } from "$lib/game.svelte";
+    import Icons from "$lib/icons.svelte";
     import Battle from "./battle.svelte";
 
     const game = new Game({
@@ -80,10 +81,22 @@
             <strong>Party</strong>
             <ul>
                 {#each game.party as p, i}
-                    <li>{p.name} — {p.hp}/{p.maxHP}</li>
+                    <li class="flex items-center gap-2">
+                        {p.name} — {p.hp}/{p.maxHP}
+                        {#if p.hp < p.maxHP}<button
+                                onclick={() => game.useKitOn(i)}
+                                ><Icons icon="kit" class="size-6" /></button
+                            >{/if}{#if i > 0}<button
+                                onclick={() => game.switchActive(i)}
+                                ><Icons icon="promote" class="size-6" /></button
+                            >{/if}
+                    </li>
                 {/each}
             </ul>
-            <div>Kits: {game.kits}</div>
+            <div class="flex items-center gap-2">
+                <Icons icon="kit" class="size-6" />
+                {game.kits}
+            </div>
         </aside>
     </section>
 {:else if game.screen === "battle"}

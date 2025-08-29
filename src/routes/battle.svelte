@@ -7,7 +7,7 @@
     let { game }: Props = $props();
 </script>
 
-<section class="battle pt-4">
+<section class="grid grid-cols-2 gap-4 max-w-4xl mx-auto pt-4">
     <div>
         {#if game.active}
             <img
@@ -18,6 +18,7 @@
             <div class="flex items-center justify-center my-2">
                 {game.active.name}
                 {game.active.hp}/{game.active.maxHP}
+                ({game.active.element})
             </div>
             <button
                 onclick={() => game.playerAttack()}
@@ -30,6 +31,10 @@
                 class="bg-lime-500 px-4 py-2 rounded-full"
                 >Use Kit ({game.kits})</button
             >
+            <button
+                class="bg-lime-500 px-4 py-2 rounded-full"
+                onclick={() => game.runAway()}>Run</button
+            >
             {#if game.party.length > 1}
                 <details>
                     <summary>Switch</summary>
@@ -37,6 +42,7 @@
                         {#each game.party.slice(1) as p, idx}
                             <li>
                                 <button
+                                    class="bg-lime-300 px-3 py-1.5 rounded-xl"
                                     onclick={() => game.switchActive(idx + 1)}
                                     >{p.name}</button
                                 >
@@ -45,10 +51,6 @@
                     </ul>
                 </details>
             {/if}
-            <button
-                class="bg-lime-500 px-4 py-2 rounded-full"
-                onclick={() => game.runAway()}>Run</button
-            >
         {/if}
     </div>
 
@@ -62,28 +64,13 @@
             <div class="flex items-center justify-center my-2">
                 {game.wild.name}
                 {game.wild.hp}/{game.wild.maxHP}
+                ({game.wild.element})
             </div>
         {/if}
     </div>
 
-    <pre class="log">{game.log.join("\n")}</pre>
+    <pre
+        class="bg-gray-900 text-white rounded-lg overflow-auto py-2 px-3 h-72 col-span-2">{game.log.join(
+            "\n",
+        )}</pre>
 </section>
-
-<style>
-    .battle {
-        display: grid;
-        gap: 1rem;
-        grid-template-columns: 1fr 1fr;
-        max-width: 1000px;
-        margin: auto;
-    }
-    .log {
-        grid-column: 1 / -1;
-        background: #111;
-        color: #eee;
-        padding: 0.5rem;
-        border-radius: 0.25rem;
-        height: 140px;
-        overflow: auto;
-    }
-</style>
